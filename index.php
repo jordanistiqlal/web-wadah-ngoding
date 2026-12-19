@@ -105,7 +105,7 @@ $ctl  = 'rounded border border-border bg-background px-3 py-1.5 text-label-md fo
       <?php foreach ($techSel as $t): ?><input type="hidden" name="tech[]" value="<?= e($t) ?>"><?php endforeach; ?>
       <div class="flex shrink-0 items-center gap-gutter-md">
         <?php if ($portfolio): ?><a href="<?= e($portfolio) ?>" class="hidden items-center gap-1 text-label-lg font-label text-primary hover:underline md:inline-flex">Portfolio Jordan →</a><?php endif; ?>
-        <a href="<?= e(url('login')) ?>" class="btn-secondary btn-sm"><?= icon('log-in') ?><span>Masuk</span></a>
+        <a href="<?= e(url('login')) ?>" class="btn-secondary btn-sm" style="display: none;"><?= icon('log-in') ?><span>Masuk</span></a>
       </div>
     </form>
   </header>
