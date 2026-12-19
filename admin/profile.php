@@ -81,22 +81,13 @@ layout_begin(['title' => 'Profil & Hero', 'subtitle' => 'Identitas dan bagian at
 if ($loadError): ?><div role="alert" class="mb-4 rounded-md border border-danger bg-danger-soft p-3.5 text-body-sm text-on-danger-soft"><?= e($loadError) ?></div><?php endif; ?>
 
 <?php if ($stats): ?>
-  <section aria-label="Statistik portfolio" class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-    <?php foreach ([
-        ['years_experience', 'Tahun pengalaman', 'milestone'],
-        ['total_projects', 'Project publik', 'folder-kanban'],
-        ['total_technologies', 'Teknologi', 'cpu'],
-        ['research_count', 'Riset', 'sparkles'],
-    ] as [$sk, $sl, $si]): if (!array_key_exists($sk, $stats)) { continue; } ?>
-      <article class="card flex items-center justify-between px-5 py-4">
-        <div>
-          <p class="font-metric text-headline-md tabular-nums text-text-primary"><?= e($stats[$sk]) ?></p>
-          <p class="text-body-sm text-text-secondary"><?= e($sl) ?></p>
-        </div>
-        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-amber-soft text-on-amber-soft"><?= icon($si) ?></span>
-      </article>
-    <?php endforeach; ?>
-  </section>
+  <?php
+    $statItems = [];
+    foreach ([['years_experience', 'Tahun pengalaman'], ['total_projects', 'Project publik'], ['total_technologies', 'Teknologi'], ['research_count', 'Riset']] as [$sk, $sl]) {
+        if (array_key_exists($sk, $stats)) { $statItems[] = ['label' => $sl, 'value' => $stats[$sk]]; }
+    }
+    component('stat-strip', ['label' => 'Statistik portfolio', 'items' => $statItems]);
+  ?>
   <p class="-mt-3 mb-6 text-label-sm text-text-secondary">Dihitung otomatis dari project, perjalanan, dan teknologi. Tidak dapat diubah di sini.</p>
 <?php endif; ?>
 
@@ -143,7 +134,7 @@ if ($loadError): ?><div role="alert" class="mb-4 rounded-md border border-danger
       <div class="card flex flex-col gap-4 p-5">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-title-md text-text-primary">Ringkasan <?= e($ll) ?></h2>
-          <span class="<?= e($item["summary_$loc"] !== '' ? 'badge-success' : 'badge-neutral') ?>"><?= e(strtoupper($loc)) ?> <?= $item["summary_$loc"] !== '' ? '✓' : '—' ?></span>
+          <span class="<?= e($item["summary_$loc"] !== '' ? 'badge-success' : 'badge-neutral') ?>"><?= e(strtoupper($loc)) ?> <?= $item["summary_$loc"] !== '' ? '✓' : 'belum' ?></span>
         </div>
         <?php component('field', ['name' => "summary_$loc", 'label' => 'Ringkasan', 'type' => 'textarea', 'rows' => 6, 'value' => $item["summary_$loc"], 'error' => $err("translations.$loc.summary"), 'hint' => 'Maksimal 1000 karakter.', 'attrs' => ['maxlength' => '1000']]); ?>
       </div>

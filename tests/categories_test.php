@@ -19,6 +19,7 @@ $it = ExperienceCategoryService::fromPost(['slug' => 'zt-freelance', 'label_id' 
 t('fromPost: slug otomatis dari label, warna di-trim, urutan int, visible', $it['slug'] === 'zt-freelance' && $it['color'] === '#10b981' && $it['sort_order'] === 5 && $it['visible'] === true);
 t('fromPost: slug eksplisit dihormati (lowercase); slug lama tidak bisa ditimpa POST', ExperienceCategoryService::fromPost(['slug' => 'Riset', 'label_id' => 'x'])['slug'] === 'riset' && ExperienceCategoryService::fromPost(['slug' => 'x', 'label_id' => 'y'], 'asli')['slug'] === 'asli');
 t('toBody: color kosong -> null; label bersarang', ExperienceCategoryService::toBody(ExperienceCategoryService::blank())['color'] === null && ExperienceCategoryService::toBody($it)['label'] === ['id' => 'Freelance', 'en' => 'Freelance']);
+t('default_on: bawaan tercentang; fromPost tanpa checkbox = mati; toBody meneruskannya', ExperienceCategoryService::blank()['default_on'] === true && ExperienceCategoryService::fromPost(['label_id' => 'x'])['default_on'] === false && ExperienceCategoryService::fromPost(['label_id' => 'x', 'default_on' => '1'])['default_on'] === true && ExperienceCategoryService::toBody(['default_on' => false] + ExperienceCategoryService::blank())['default_on'] === false && ExperienceCategoryService::hydrate(['slug' => 'a'])['default_on'] === true);
 t('validColor menolak non-hex (cegah injeksi style)', ExperienceCategoryService::validColor('red;x:y') === null && ExperienceCategoryService::validColor('#10b981') === '#10b981');
 
 $new = $c->save(null, $it);

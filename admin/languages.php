@@ -87,12 +87,12 @@ $renderRow = static function (array $it, string $k, int $idx, int $total) use ($
         </select></label>
       <label class="flex flex-col gap-1 md:col-span-1"><span class="field-hint">CEFR</span>
         <select name="cefr" class="input<?= $bad('cefr') ?>" aria-label="Tingkat CEFR">
-          <option value="">—</option>
+          <option value="">Tanpa</option>
           <?php foreach (LanguageService::CEFR as $c): ?><option<?= $it['cefr'] === $c ? ' selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?>
         </select></label>
       <label class="flex flex-col gap-1 md:col-span-1"><span class="field-hint">Skor</span>
         <select name="score_1_5" class="input<?= $bad('score_1_5') ?>" aria-label="Skor 1 sampai 5">
-          <option value="">—</option>
+          <option value="">Tanpa</option>
           <?php for ($n = 1; $n <= 5; $n++): ?><option<?= $it['score_1_5'] === (string) $n ? ' selected' : '' ?>><?= $n ?></option><?php endfor; ?>
         </select></label>
       <div class="flex flex-col gap-1 pb-1 md:col-span-1">

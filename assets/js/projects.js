@@ -3,13 +3,23 @@
   'use strict';
 
   // Filter: submit otomatis saat dropdown berubah; pencarian ditunda 400 ms
+  // requestSubmit (bukan submit) supaya event 'submit' terpicu dan keadaan "memuat" tampil
   document.querySelectorAll('select[data-autosubmit]').forEach(function (s) {
-    s.addEventListener('change', function () { s.form.submit(); });
+    s.addEventListener('change', function () { s.form.requestSubmit(); });
   });
+  var filterForm = document.querySelector('form[role="search"]');
+  var busyEl = document.getElementById('filter-busy');
+  var results = document.querySelector('[data-results]');
+  function setBusy(on) {
+    if (busyEl) { busyEl.hidden = !on; }
+    if (results) { results.classList.toggle('opacity-50', on); results.setAttribute('aria-busy', on ? 'true' : 'false'); }
+  }
+  if (filterForm) { filterForm.addEventListener('submit', function () { setBusy(true); }); }
+  window.addEventListener('pageshow', function () { setBusy(false); });
   var search = document.querySelector('form[role="search"] input[type="search"]');
   if (search) {
     var t;
-    search.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { search.form.submit(); }, 400); });
+    search.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { search.form.requestSubmit(); }, 400); });
     if (search.value) { var l = search.value.length; search.focus(); search.setSelectionRange(l, l); }
   }
 

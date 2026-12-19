@@ -10,7 +10,7 @@ const config = {
         'border': '#E2E8F0',
         'text-primary': '#0F172A',
         'text-secondary': '#475569',
-        'muted': '#94A3B8',
+        'muted': '#64748B',
         'on-surface': '#0F172A',
         'on-surface-variant': '#475569',
         'primary': '#2563EB',

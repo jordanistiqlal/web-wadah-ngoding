@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Kategori Journey (filter checkbox di situs publik): langsung ke DB lewat Store (tabel experience_categories).
- * Item: slug, label_id, label_en, color (#RRGGBB|''), sort_order, visible, entry_count.
+ * Item: slug, label_id, label_en, color (#RRGGBB|''), sort_order, visible, default_on (tercentang di awal pada filter publik), entry_count.
  */
 final class ExperienceCategoryService
 {
@@ -24,7 +24,7 @@ final class ExperienceCategoryService
         $counts = array_column(Store::rows("SELECT COALESCE(category, 'others') AS slug, COUNT(*) AS n FROM companies GROUP BY 1"), 'n', 'slug');
         return array_map(static fn (array $r) => [
             'slug' => $r['slug'], 'label' => ['id' => $r['label_id'], 'en' => $r['label_en']], 'color' => $r['color'] ?: null,
-            'sort_order' => (int) $r['sort_order'], 'visible' => (bool) $r['visible'], 'entry_count' => (int) ($counts[$r['slug']] ?? 0),
+            'sort_order' => (int) $r['sort_order'], 'visible' => (bool) $r['visible'], 'default_on' => (bool) $r['default_on'], 'entry_count' => (int) ($counts[$r['slug']] ?? 0),
         ], $rows);
     }
 
@@ -36,6 +36,7 @@ final class ExperienceCategoryService
             'color' => Validate::string(['pattern' => '/^#[0-9a-fA-F]{6}$/', 'patternMessage' => 'format #RRGGBB']),
             'sort_order' => Validate::int(['min' => 0]),
             'visible' => Validate::bool(),
+            'default_on' => Validate::bool(),
         ];
     }
 
@@ -51,19 +52,19 @@ final class ExperienceCategoryService
             $body['slug'] = $slug;
         }
         $v = Validate::run(self::shape($slug !== null), $body);
-        $vals = [$v['label']['id'], $v['label']['en'], ($v['color'] ?? null) ?: null, $v['sort_order'] ?? 0, array_key_exists('visible', $v) ? (int) (bool) $v['visible'] : 1];
+        $vals = [$v['label']['id'], $v['label']['en'], ($v['color'] ?? null) ?: null, $v['sort_order'] ?? 0, array_key_exists('visible', $v) ? (int) (bool) $v['visible'] : 1, array_key_exists('default_on', $v) ? (int) (bool) $v['default_on'] : 1];
         if ($slug === null) {
             if (Store::row('SELECT slug FROM experience_categories WHERE slug = ?', [$v['slug']])) {
                 throw new ServiceException('validation', 'Slug sudah dipakai.', 409, ['slug' => 'sudah dipakai']);
             }
             Store::tx(function () use ($v, $vals): void {
-                Store::exec('INSERT INTO experience_categories (label_id, label_en, color, sort_order, visible, slug) VALUES (?, ?, ?, ?, ?, ?)', [...$vals, $v['slug']]);
+                Store::exec('INSERT INTO experience_categories (label_id, label_en, color, sort_order, visible, default_on, slug) VALUES (?, ?, ?, ?, ?, ?, ?)', [...$vals, $v['slug']]);
                 Store::audit('experience-categories', $v['slug'], 'create');
             });
             $slug = $v['slug'];
         } else {
             Store::tx(function () use ($slug, $vals): void {
-                Store::exec('UPDATE experience_categories SET label_id = ?, label_en = ?, color = ?, sort_order = ?, visible = ? WHERE slug = ?', [...$vals, $slug]);
+                Store::exec('UPDATE experience_categories SET label_id = ?, label_en = ?, color = ?, sort_order = ?, visible = ?, default_on = ? WHERE slug = ?', [...$vals, $slug]);
                 Store::audit('experience-categories', $slug, 'update');
             });
         }
@@ -92,7 +93,7 @@ final class ExperienceCategoryService
 
     public static function blank(): array
     {
-        return ['slug' => '', 'label_id' => '', 'label_en' => '', 'color' => '', 'sort_order' => 0, 'visible' => true, 'entry_count' => 0];
+        return ['slug' => '', 'label_id' => '', 'label_en' => '', 'color' => '', 'sort_order' => 0, 'visible' => true, 'default_on' => true, 'entry_count' => 0];
     }
 
     public static function hydrate(array $x): array
@@ -104,6 +105,7 @@ final class ExperienceCategoryService
         $o['color'] = self::validColor($x['color'] ?? null) ?? '';
         $o['sort_order'] = (int) ($x['sort_order'] ?? 0);
         $o['visible'] = !isset($x['visible']) || !empty($x['visible']);
+        $o['default_on'] = !isset($x['default_on']) || !empty($x['default_on']);
         $o['entry_count'] = (int) ($x['entry_count'] ?? 0);
         return $o;
     }
@@ -120,6 +122,7 @@ final class ExperienceCategoryService
         $so = $s($p['sort_order'] ?? '');
         $it['sort_order'] = preg_match('/^\d+$/', $so) ? (int) $so : ($so === '' ? 0 : -1);   // -1 ditolak API (min 0)
         $it['visible'] = !empty($p['visible']);
+        $it['default_on'] = !empty($p['default_on']);
         return $it;
     }
 
@@ -131,6 +134,7 @@ final class ExperienceCategoryService
             'color' => ($it['color'] ?? '') === '' ? null : (string) $it['color'],
             'sort_order' => (int) ($it['sort_order'] ?? 0),
             'visible' => !empty($it['visible']),
+            'default_on' => !isset($it['default_on']) || !empty($it['default_on']),
         ];
     }
 

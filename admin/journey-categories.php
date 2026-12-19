@@ -87,6 +87,15 @@ $renderRow = static function (array $it, string $k) use ($rowErrors, $canWrite):
         <?php endif; ?>
         <button type="submit" class="btn-primary btn-sm"<?= $canWrite ? '' : ' disabled' ?>><?= icon($isNew ? 'plus' : 'save') ?><span><?= $isNew ? 'Tambah' : 'Simpan' ?></span></button>
       </div>
+      <div class="col-span-2 border-t border-border pt-3 md:col-span-12">
+        <label class="flex items-start gap-2.5">
+          <input type="checkbox" name="default_on" value="1" class="mt-0.5 shrink-0"<?= $it['default_on'] ? ' checked' : '' ?>>
+          <span class="flex flex-col gap-0.5">
+            <span class="text-body-sm text-text-primary">Tercentang di awal</span>
+            <span class="text-label-sm text-text-secondary">Kalau dimatikan, kategori ini masuk sebagai sub di bawah &ldquo;Lainnya&rdquo;, bukan checkbox sendiri.</span>
+          </span>
+        </label>
+      </div>
       <?php if ($errs): ?>
         <ul role="alert" class="col-span-2 text-label-sm text-danger md:col-span-12"><?php foreach ($errs as $f => $m): ?><li><?= icon('alert-circle', 'w-3.5 h-3.5 inline') ?> <?= e($f . ': ' . $m) ?></li><?php endforeach; ?></ul>
       <?php endif; ?>
@@ -100,7 +109,7 @@ require __DIR__ . '/_layout.php';
 layout_begin(['title' => 'Kategori Journey', 'subtitle' => 'Filter checkbox pada timeline pengalaman di portfolio', 'active' => 'journey-categories']);
 if ($loadError): ?><div role="alert" class="mb-4 rounded-md border border-danger bg-danger-soft p-3.5 text-body-sm text-on-danger-soft"><?= e($loadError) ?></div><?php endif; ?>
 
-<p class="mb-4 text-body-sm text-text-secondary">Perubahan tampil di situs publik dalam ≤ 5 menit (cache 300 detik). Menyembunyikan kategori ikut menyembunyikan semua entrinya dari situs. Urutan: angka kecil tampil lebih dulu. Kategori <code>others</code> adalah cadangan dan tidak bisa dihapus.</p>
+<p class="mb-4 text-body-sm text-text-secondary">Perubahan tampil di situs publik dalam ≤ 5 menit (cache 300 detik). Menyembunyikan kategori ikut menyembunyikan semua entrinya dari situs. Kategori yang tidak &ldquo;tercentang di awal&rdquo; dikelompokkan sebagai sub dari &ldquo;Lainnya&rdquo; pada filter situs. Urutan: angka kecil tampil lebih dulu. Kategori <code>others</code> adalah cadangan dan tidak bisa dihapus.</p>
 
 <div class="flex flex-col gap-3">
   <?php foreach ($rows as $r) {

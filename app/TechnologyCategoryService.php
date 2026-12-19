@@ -6,11 +6,11 @@ final class TechnologyCategoryService
 {
     private static ?array $cache = null;
 
-    /** @return list<array{slug:string,label:string,sort_order:int,count:int}> */
+    /** @return list<array{slug:string,label:string,visible:bool,sort_order:int,count:int}> */
     public static function all(): array
     {
-        return array_map(static fn (array $r) => ['slug' => $r['slug'], 'label' => $r['label'], 'sort_order' => (int) $r['sort_order'], 'count' => (int) $r['n']],
-            Store::rows('SELECT c.slug, c.label, c.sort_order, (SELECT COUNT(*) FROM technologies t WHERE t.category = c.slug) AS n FROM technology_categories c ORDER BY c.sort_order, c.label'));
+        return array_map(static fn (array $r) => ['slug' => $r['slug'], 'label' => $r['label'], 'visible' => (bool) $r['visible'], 'sort_order' => (int) $r['sort_order'], 'count' => (int) $r['n']],
+            Store::rows('SELECT c.slug, c.label, c.visible, c.sort_order, (SELECT COUNT(*) FROM technologies t WHERE t.category = c.slug) AS n FROM technology_categories c ORDER BY c.sort_order, c.label'));
     }
 
     /** @return array<string,string> slug => label */
@@ -39,6 +39,15 @@ final class TechnologyCategoryService
         $this->exists($slug);
         $label = $this->label($label, $slug);
         Store::exec('UPDATE technology_categories SET label = ? WHERE slug = ?', [$label, $slug]);
+        Store::audit('technology_categories', $slug, 'update');
+        self::$cache = null;
+    }
+
+    /** Tampilkan/sembunyikan kategori di bagian Keahlian portfolio. */
+    public function setVisible(string $slug, bool $visible): void
+    {
+        $this->exists($slug);
+        Store::exec('UPDATE technology_categories SET visible = ? WHERE slug = ?', [$visible ? 1 : 0, $slug]);
         Store::audit('technology_categories', $slug, 'update');
         self::$cache = null;
     }

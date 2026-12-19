@@ -13,16 +13,34 @@
   [hidden] { display: none !important; }
   .tabular-nums { font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 2px solid theme('colors.primary'); outline-offset: 2px; }
+
+  /* R-39: kontrol yang bisa dipakai menunjukkan itu; yang nonaktif menunjukkan sebaliknya */
+  a[href], button, summary, select, label[for], [role="button"], [role="tab"], [role="switch"],
+  input[type="checkbox"], input[type="radio"], input[type="file"],
+  label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { cursor: pointer; }
+  button:disabled, select:disabled, input:disabled, [aria-disabled="true"],
+  label:has(> input:disabled) { cursor: not-allowed; }
+
+  /* Gerak non-esensial berhenti bila pengguna memintanya */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  }
 }
 
 /* Komponen dasar, mengikuti pola kelas di export Stitch (designs/) */
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded px-4 py-2 text-label-md font-label transition-colors duration-state-change disabled:opacity-50 disabled:pointer-events-none; }
-  .btn-primary { @apply btn bg-accent text-on-accent hover:opacity-90; }
-  .btn-secondary { @apply btn bg-background border border-border text-text-primary hover:border-accent hover:bg-amber-soft; }
-  .btn-ghost { @apply btn text-text-secondary hover:text-text-primary hover:bg-surface; }
-  .btn-danger { @apply btn text-danger hover:bg-danger-soft; }
-  .btn-danger-solid { @apply btn bg-danger text-on-primary hover:opacity-90; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded px-4 py-2 text-label-md font-label transition-colors duration-state-change disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-on-accent hover:opacity-90 active:opacity-75; }
+  .btn-secondary { @apply btn bg-background border border-border text-text-primary hover:border-muted hover:bg-surface active:bg-border; }
+  .btn-ghost { @apply btn text-text-secondary hover:text-text-primary hover:bg-surface active:bg-border; }
+  .btn-danger { @apply btn text-danger hover:bg-danger-soft active:bg-danger/20; }
+  .btn-danger-solid { @apply btn bg-danger text-on-primary hover:opacity-90 active:opacity-75; }
+  /* Nonaktif: tanpa efek hover/active, kursor not-allowed (R-39) */
+  .btn-primary:disabled:hover, .btn-danger-solid:disabled:hover { @apply opacity-50; }
+  .btn-secondary:disabled:hover { @apply bg-background border-border; }
+  .btn-ghost:disabled:hover, .btn-danger:disabled:hover { @apply bg-transparent; }
+  .btn-ghost:disabled:hover { @apply text-text-secondary; }
   .btn-sm { @apply px-3 py-1.5; }
 
   .badge { @apply inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-label-sm font-label; }
@@ -36,11 +54,11 @@
   .field-label { @apply text-label-md font-label text-text-primary; }
   .field-hint { @apply text-label-sm text-text-secondary; }
   .field-error { @apply inline-flex items-center gap-1.5 text-label-sm font-label text-danger; }
-  .input { @apply w-full rounded border border-border bg-background px-3 py-2 text-body-sm text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:bg-surface disabled:text-muted; }
+  .input { @apply w-full rounded border border-border bg-background px-3 py-2 text-body-sm text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary disabled:bg-surface disabled:text-muted; }
   select.input { @apply min-w-[104px] pr-9; }
   .input-error { @apply border-danger bg-danger-soft focus:border-danger focus:ring-danger; }
 
-  .tags { @apply relative flex flex-wrap items-center gap-1.5 rounded border border-border bg-background px-2 py-1.5 focus-within:border-accent focus-within:ring-1 focus-within:ring-accent; }
+  .tags { @apply relative flex flex-wrap items-center gap-1.5 rounded border border-border bg-background px-2 py-1.5 focus-within:border-primary focus-within:outline focus-within:outline-2 focus-within:outline-primary; }
   .tags-error { @apply border-danger bg-danger-soft; }
   .tag-chip { @apply inline-flex items-center gap-1 rounded-full border border-border bg-primary-soft py-0.5 pl-2.5 pr-1 text-label-sm font-label text-on-primary-soft; }
   .tag-chip button { @apply flex h-4 w-4 items-center justify-center rounded-full text-base leading-none hover:bg-danger-soft hover:text-danger; }
@@ -50,7 +68,7 @@
   .tags-opt[aria-selected="true"] { @apply bg-surface; }
   .tags-opt small { @apply text-label-sm text-text-secondary; }
 
-  .rte { @apply rounded border border-border bg-background focus-within:border-accent focus-within:ring-1 focus-within:ring-accent; }
+  .rte { @apply rounded border border-border bg-background focus-within:border-primary focus-within:outline focus-within:outline-2 focus-within:outline-primary; }
   .rte-bar { @apply flex flex-wrap items-center gap-0.5 border-b border-border bg-surface px-2 py-1.5; }
   .rte-btn { @apply min-w-[2rem] rounded px-2 py-1 text-label-md text-text-primary hover:bg-border aria-pressed:bg-primary-soft aria-pressed:text-on-primary-soft; }
   .rte-sep { @apply mx-1 h-5 w-px bg-border; }
@@ -62,14 +80,14 @@
   .rte-content h3, .rte-content h4 { @apply font-headline text-title-sm; }
   .rte-content ul { @apply list-disc pl-6; }
   .rte-content ol { @apply list-decimal pl-6; }
-  .rte-content blockquote { @apply border-l-4 border-accent pl-3 text-text-secondary; }
+  .rte-content blockquote { @apply border-l-4 border-muted pl-3 text-text-secondary; }
   .rte-content pre, .rte-content code { @apply rounded bg-surface px-1 font-mono text-label-md; }
   .rte-content pre { @apply whitespace-pre-wrap p-2; }
   .rte-content a { @apply text-primary underline; }
 
   .dz-wrap { @apply flex flex-col gap-2; }
-  .dz { @apply flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed border-border bg-surface px-4 py-6 text-center text-body-sm text-text-secondary transition-colors hover:border-accent hover:bg-amber-soft/40 focus-within:border-accent focus-within:ring-1 focus-within:ring-accent; }
-  .dz-over { @apply border-accent bg-amber-soft; }
+  .dz { @apply flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed border-border bg-surface px-4 py-6 text-center text-body-sm text-text-secondary transition-colors hover:border-primary hover:bg-primary-soft focus-within:border-primary focus-within:outline focus-within:outline-2 focus-within:outline-primary; }
+  .dz-over { @apply border-primary bg-primary-soft; }
   .dz-error { @apply border-danger bg-danger-soft; }
   .dz-icon { @apply flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-title-sm text-text-primary; }
   .dz-title strong { @apply font-label text-text-primary; }
@@ -87,10 +105,25 @@
   .card { @apply rounded-md border border-border bg-background; }
 
   .nav-link { @apply flex items-center justify-between rounded px-3 py-2 text-label-md font-label text-text-secondary transition-colors duration-state-change hover:bg-surface hover:text-text-primary; }
-  .nav-link-active { @apply border border-border bg-amber-soft text-on-amber-soft hover:bg-amber-soft hover:text-on-amber-soft; }
-  .nav-link-disabled { @apply cursor-not-allowed opacity-60 hover:bg-transparent hover:text-text-secondary; }
-  .nav-group-title { @apply px-3 pb-1 text-label-sm font-label uppercase tracking-wider text-text-secondary; }
+  .nav-link-active { @apply border border-border bg-primary-soft text-on-primary-soft hover:bg-primary-soft hover:text-on-primary-soft; }
+  .nav-link-disabled { @apply cursor-not-allowed text-muted hover:bg-transparent hover:text-muted; }
+  .nav-group-title { @apply px-3 pb-1 text-label-md font-label text-text-secondary; }
 
+  .toast-close { @apply -m-3 flex h-11 w-11 shrink-0 items-center justify-center rounded text-text-secondary hover:text-text-primary active:bg-surface; }
   .toast { @apply pointer-events-auto flex w-80 items-start gap-2.5 rounded-md border bg-background p-3 shadow-md; }
   .icon { @apply inline-block shrink-0; }
+  /* Area klik kotak centang di tabel (diperbesar pada layar sentuh) */
+  .check-hit { @apply inline-flex items-center justify-center; }
+}
+
+/* R-03: target sentuh minimal 44px pada layar sentuh dan layar sempit */
+@media (pointer: coarse), (max-width: 1023px) {
+  .btn, .nav-link, .rte-btn { min-height: 44px; min-width: 44px; }
+  .input, select.input { min-height: 44px; }
+  input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; }
+  .check-hit, label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { min-height: 44px; }
+  .check-hit { min-width: 44px; }
+  .tag-chip button, .dz-remove { position: relative; }
+  .tag-chip button::after { content: ""; position: absolute; inset: -14px; }
+  .dz-remove::after { content: ""; position: absolute; inset: -8px; }
 }

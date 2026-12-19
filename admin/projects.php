@@ -72,34 +72,19 @@ layout_begin([
     },
 ]);
 
-$stats = [
-    ['label' => 'Total project', 'value' => $counts['total'],   'icon' => 'folder-kanban', 'id' => 'stat-total'],
-    ['label' => 'Publik',        'value' => $counts['public'],  'icon' => 'eye',           'id' => 'stat-public'],
-    ['label' => 'Privat',        'value' => $counts['private'], 'icon' => 'lock',          'id' => 'stat-private'],
-    ['label' => 'Featured',      'value' => null,               'icon' => 'star',          'id' => 'stat-featured'],
-];
+$none = '<span class="text-text-secondary">-<span class="sr-only">Kosong</span></span>';
 $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'], 'visibilitas' => $f['visibilitas'], 'tahun' => $f['tahun'] ?: '', 'sort' => $f['sort'] !== 'terbaru' ? $f['sort'] : '', 'per' => $f['per'] !== 10 ? $f['per'] : '', 'page' => $f['page'] > 1 ? $f['page'] : ''], static fn ($v) => $v !== ''));
 ?>
 <?php if ($dbError): ?>
   <div role="alert" class="mb-4 rounded-md border border-danger bg-danger-soft p-3.5 text-body-sm text-on-danger-soft"><?= e($dbError) ?></div>
 <?php endif; ?>
 
-<!-- Statistik ringkas -->
-<section aria-label="Ringkasan project" class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-  <?php foreach ($stats as $s): ?>
-    <article class="card flex items-center justify-between px-5 py-4">
-      <div>
-        <?php if ($s['value'] === null): ?>
-          <p class="font-metric text-headline-md text-muted" title="Tersedia setelah migrasi skema (Fase 1)">—</p>
-        <?php else: ?>
-          <p class="font-metric text-headline-md tabular-nums text-text-primary" id="<?= e($s['id']) ?>"><?= e($s['value']) ?></p>
-        <?php endif; ?>
-        <p class="text-body-sm text-text-secondary"><?= e($s['label']) ?></p>
-      </div>
-      <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-amber-soft text-on-amber-soft"><?= icon($s['icon']) ?></span>
-    </article>
-  <?php endforeach; ?>
-</section>
+<!-- Ringkasan: total memimpin, publik + privat adalah rinciannya -->
+<?php component('stat-strip', ['label' => 'Ringkasan project', 'items' => [
+    ['label' => 'Total project', 'value' => $counts['total'],   'id' => 'stat-total'],
+    ['label' => 'Publik',        'value' => $counts['public'],  'id' => 'stat-public'],
+    ['label' => 'Privat',        'value' => $counts['private'], 'id' => 'stat-private'],
+]]); ?>
 
 <!-- Toolbar pencarian + filter -->
 <form method="get" action="<?= e(url('admin/projects')) ?>" class="card mb-4 flex flex-wrap items-end gap-3 p-4" role="search" aria-label="Cari dan filter project">
@@ -136,6 +121,7 @@ $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'
     </select></label>
   <div class="flex items-center gap-2">
     <button type="submit" class="btn-secondary">Terapkan</button>
+    <span id="filter-busy" hidden role="status" class="text-label-md text-text-secondary">Memuat…</span>
     <?php if ($filtered): ?><a href="<?= e(url('admin/projects')) ?>" class="btn-ghost">Reset</a><?php endif; ?>
   </div>
 </form>
@@ -145,8 +131,8 @@ $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'
   <?= csrf_field() ?>
   <input type="hidden" name="_qs" value="<?= e($qs) ?>">
   <input type="hidden" name="_action" id="bulk-action" value="">
-  <div id="bulk-bar" hidden class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-border bg-amber-soft px-4 py-2.5">
-    <span class="text-label-md font-label text-on-amber-soft"><span id="bulk-count">0</span> dipilih</span>
+  <div id="bulk-bar" hidden class="mb-4 flex flex-wrap items-center gap-3 rounded-md border border-border bg-primary-soft px-4 py-2.5">
+    <span class="text-label-md font-label text-on-primary-soft"><span id="bulk-count">0</span> dipilih</span>
     <button type="button" class="btn-secondary btn-sm" data-bulk-action="public"><?= icon('eye') ?><span>Jadikan publik</span></button>
     <button type="button" class="btn-secondary btn-sm" data-bulk-action="private"><?= icon('lock') ?><span>Jadikan privat</span></button>
     <button type="button" class="btn-danger btn-sm" data-bulk-action="delete" data-confirm-delete data-name="HAPUS" data-form="form-bulk"><?= icon('trash-2') ?><span>Hapus</span></button>
@@ -158,18 +144,17 @@ $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'
       ? ['title' => 'Tidak ada project yang cocok', 'text' => 'Ubah kata kunci atau reset filter.', 'icon' => 'search', 'actionLabel' => null]
       : ['title' => 'Belum ada project', 'text' => 'Tambahkan project pertama untuk mulai mengisi Ideghonam.', 'icon' => 'folder-kanban', 'actionLabel' => 'Tambah project', 'actionHref' => url('admin/project-form')]); ?>
 <?php else: ?>
-<div class="card overflow-x-auto">
-  <table class="w-full min-w-[860px] text-left" data-toggle-url="<?= e(url('admin/api/project-toggle')) ?>">
+<div class="card overflow-x-auto" data-results>
+  <table class="w-full min-w-[760px] text-left" data-toggle-url="<?= e(url('admin/api/project-toggle')) ?>">
     <caption class="sr-only">Daftar project</caption>
-    <thead class="border-b border-border bg-surface text-label-sm font-label uppercase tracking-wider text-text-secondary">
+    <thead class="border-b border-border bg-surface text-label-md font-label text-text-secondary">
       <tr>
-        <th scope="col" class="w-10 px-4 py-3"><input type="checkbox" id="select-all" class="rounded border-border text-accent focus:ring-accent" aria-label="Pilih semua di halaman ini"></th>
+        <th scope="col" class="w-10 px-4 py-3"><label class="check-hit"><input type="checkbox" id="select-all" class="rounded border-border text-primary focus:ring-primary" aria-label="Pilih semua di halaman ini"></label></th>
         <th scope="col" class="px-2 py-3">Project</th>
         <th scope="col" class="px-3 py-3">Kategori</th>
         <th scope="col" class="px-3 py-3">Teknologi</th>
         <th scope="col" class="px-3 py-3">Dibuat</th>
-        <th scope="col" class="px-3 py-3" title="Terjemahan ID/EN tersedia setelah migrasi skema (Fase 1)">Terjemahan</th>
-        <th scope="col" class="px-3 py-3">Visibilitas</th>
+                <th scope="col" class="px-3 py-3">Visibilitas</th>
         <th scope="col" class="px-3 py-3 text-right">Aksi</th>
       </tr>
     </thead>
@@ -181,7 +166,7 @@ $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'
         $ts = $r['tanggal'] ? strtotime((string) $r['tanggal']) : false;
     ?>
       <tr class="hover:bg-surface/60" data-row-id="<?= $id ?>">
-        <td class="px-4 py-3"><input type="checkbox" form="form-bulk" name="ids[]" value="<?= $id ?>" class="row-check rounded border-border text-accent focus:ring-accent" aria-label="Pilih <?= e($name) ?>"></td>
+        <td class="px-4 py-3"><label class="check-hit"><input type="checkbox" form="form-bulk" name="ids[]" value="<?= $id ?>" class="row-check rounded border-border text-primary focus:ring-primary" aria-label="Pilih <?= e($name) ?></label>"></td>
         <td class="px-2 py-3">
           <div class="flex items-center gap-3">
             <span class="relative flex h-10 w-14 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-surface text-muted">
@@ -195,18 +180,17 @@ $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'
           </div>
         </td>
         <td class="px-3 py-3"><div class="flex flex-wrap gap-1">
-          <?php foreach (array_slice($cats, 0, 2) as $c): component('badge', ['label' => $c, 'variant' => 'amber']); endforeach; ?>
+          <?php foreach (array_slice($cats, 0, 2) as $c): component('badge', ['label' => $c, 'variant' => 'primary']); endforeach; ?>
           <?php if (count($cats) > 2): component('badge', ['label' => '+' . (count($cats) - 2), 'variant' => 'neutral']); endif; ?>
-          <?php if (!$cats): ?><span class="text-muted">—</span><?php endif; ?>
+          <?php if (!$cats): ?><?= $none ?><?php endif; ?>
         </div></td>
         <td class="px-3 py-3"><div class="flex flex-wrap gap-1">
           <?php foreach (array_slice($tools, 0, 3) as $t): component('badge', ['label' => $t, 'variant' => 'neutral']); endforeach; ?>
           <?php if (count($tools) > 3): component('badge', ['label' => '+' . (count($tools) - 3), 'variant' => 'neutral']); endif; ?>
-          <?php if (!$tools): ?><span class="text-muted">—</span><?php endif; ?>
+          <?php if (!$tools): ?><?= $none ?><?php endif; ?>
         </div></td>
-        <td class="whitespace-nowrap px-3 py-3 text-body-sm tabular-nums text-text-secondary"><?= $ts ? e(date('d M Y', $ts)) : '—' ?></td>
-        <td class="px-3 py-3"><span class="text-muted" title="Tersedia setelah migrasi skema (Fase 1)">—</span></td>
-        <td class="px-3 py-3">
+        <td class="whitespace-nowrap px-3 py-3 text-body-sm tabular-nums text-text-secondary"><?= $ts ? e(date('d M Y', $ts)) : $none ?></td>
+                <td class="px-3 py-3">
           <button type="button" role="switch" aria-checked="<?= $isPublic ? 'true' : 'false' ?>" aria-label="Publik: <?= e($name) ?>" data-toggle-visibility="<?= $id ?>"
                   class="group inline-flex items-center gap-2">
             <span class="relative h-5 w-9 rounded-full bg-border transition-colors duration-state-change group-aria-checked:bg-success">

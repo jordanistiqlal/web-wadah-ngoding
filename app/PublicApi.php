@@ -96,15 +96,37 @@ final class PublicApi
             header('Content-Type: application/json; charset=utf-8');
         }
         header('Access-Control-Allow-Origin: *');
+        header('Access-Control-Expose-Headers: ETag');
         foreach ($headers as $k => $v) {
             header("$k: $v");
         }
         if (is_string($body) && isset($headers['Content-Type'])) {
             echo $body;   // respons mentah (PDF)
         } elseif ($status !== 204) {
-            echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PRESERVE_ZERO_FRACTION);
+            $json = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PRESERVE_ZERO_FRACTION);
+            if ($status === 200 && ($headers['Cache-Control'] ?? '') === 'no-cache') {
+                $etag = '"' . md5($json) . '"';
+                header('ETag: ' . $etag);
+                if (self::etagMatches((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''), $etag)) {
+                    http_response_code(304);
+                    exit;
+                }
+            }
+            echo $json;
         }
         exit;
+    }
+
+    /** If-None-Match bisa berisi beberapa ETag, `*`, atau awalan W/ (proxy sering menjadikannya weak). */
+    private static function etagMatches(string $header, string $etag): bool
+    {
+        foreach (explode(',', $header) as $candidate) {
+            $candidate = trim($candidate);
+            if ($candidate === '*' || preg_replace('#^W/#', '', $candidate) === $etag) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** @return array{0:int,1:mixed,2:array<string,string>} status, body, headers */
@@ -146,7 +168,8 @@ final class PublicApi
         } catch (ApiFail $e) {
             return $this->fail($e);
         }
-        return [200, $result, ['Cache-Control' => 'public, max-age=300']];
+        // no-cache = boleh disimpan tapi wajib divalidasi ulang (ETag di serve()): perubahan data langsung terlihat, 304 tetap hemat.
+        return [200, $result, ['Cache-Control' => 'no-cache', 'Vary' => 'Accept-Language']];
     }
 
     private function fail(ApiFail $e): array
@@ -446,7 +469,7 @@ final class PublicApi
         [$exp] = $this->loadExperiences(self::TYPES);
         $skillRows = self::q('SELECT name, category FROM technologies WHERE show_in_skills = 1 AND category IS NOT NULL ORDER BY sort_order, name');
         $skills = [];
-        foreach (self::techCategories() as $c => $label) {
+        foreach (self::techCategories(true) as $c => $label) {
             $names = array_column(array_filter($skillRows, static fn ($t) => $t['category'] === $c), 'name');
             if ($names) {
                 $skills[] = ['category' => $c, 'label' => $label, 'names' => array_values($names)];
@@ -567,9 +590,9 @@ final class PublicApi
     }
 
     /** @return array<string,string> slug => label, urut sesuai admin (tabel technology_categories) */
-    private static function techCategories(): array
+    private static function techCategories(bool $onlyVisible = false): array
     {
-        return array_column(self::q('SELECT slug, label FROM technology_categories ORDER BY sort_order, label'), 'label', 'slug');
+        return array_column(self::q('SELECT slug, label FROM technology_categories ' . ($onlyVisible ? 'WHERE visible = 1 ' : '') . 'ORDER BY sort_order, label'), 'label', 'slug');
     }
 
     private function technologies(array $q): array
@@ -598,7 +621,7 @@ final class PublicApi
         $items = array_map(static fn ($r) => ['name' => $r['name'], 'slug' => $r['slug'], 'category' => $r['category'], 'icon' => $r['icon'] ?: null, 'project_count' => (int) $r['project_count']], $rows);
         if ($group === 'category') {
             $data = [];
-            foreach (self::techCategories() as $c => $label) {
+            foreach (self::techCategories($inSkills === '1') as $c => $label) {   // in_skills=1 (bagian Keahlian): kategori tersembunyi dilewati
                 $list = [];
                 foreach ($items as $i) {
                     if ($i['category'] === $c) {
@@ -652,9 +675,9 @@ final class PublicApi
         $categoryOf = static function (array $c) use ($cats, $label): ?array {
             $k = $cats[$c['category'] ?: 'others'] ?? null;
             if ($k) {
-                return ['slug' => $k['slug'], 'label' => $label($k), 'color' => $k['color'] ?: null, 'sort_order' => $k['sort_order']];
+                return ['slug' => $k['slug'], 'label' => $label($k), 'color' => $k['color'] ?: null, 'sort_order' => $k['sort_order'], 'default_on' => (bool) $k['default_on']];
             }
-            return $c['category'] ? ['slug' => $c['category'], 'label' => $c['category'], 'color' => null, 'sort_order' => 9999] : null;
+            return $c['category'] ? ['slug' => $c['category'], 'label' => $c['category'], 'color' => null, 'sort_order' => 9999, 'default_on' => true] : null;
         };
         $companies = array_values(array_filter($companies, static function ($c) use ($cats) {
             $k = $cats[$c['category'] ?: 'others'] ?? null;

@@ -34,14 +34,14 @@
   board.addEventListener('dragend', function () {
     if (dragging) { dragging.classList.remove('opacity-40'); }
     board.classList.remove('is-dragging');
-    Array.prototype.forEach.call(board.querySelectorAll('[data-zone]'), function (z) { z.classList.remove('ring-2', 'ring-accent'); });
+    Array.prototype.forEach.call(board.querySelectorAll('[data-zone]'), function (z) { z.classList.remove('ring-2', 'ring-primary'); });
     dragging = null;
   });
   board.addEventListener('dragover', function (e) {
     var zone = e.target.closest && e.target.closest('[data-zone]');
     if (!dragging || !zone) { return; }
     e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-    Array.prototype.forEach.call(board.querySelectorAll('[data-zone]'), function (z) { z.classList.toggle('ring-2', z === zone); z.classList.toggle('ring-accent', z === zone); });
+    Array.prototype.forEach.call(board.querySelectorAll('[data-zone]'), function (z) { z.classList.toggle('ring-2', z === zone); z.classList.toggle('ring-primary', z === zone); });
     var ref = after(zone, e.clientX, e.clientY);
     var list = zone.querySelector('[data-chips]');
     if (ref) { if (dragging.nextSibling !== ref) { list.insertBefore(dragging, ref); } } else if (list.lastElementChild !== dragging) { list.appendChild(dragging); }
@@ -66,5 +66,23 @@
       refresh(zone);
       window.Toast.show('error', err.message || 'Gagal menyimpan perubahan.');
     });
+  });
+})();
+
+/* Dialog "Tambah teknologi": buka lewat tombol, tutup lewat X / Esc / klik latar; terbuka otomatis bila form gagal disimpan. */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open-dialog]'), function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('data-open-dialog'));
+      if (d && !d.open) { d.showModal(); var i = d.querySelector('input[name=name]'); if (i) { i.focus(); } }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('dialog[data-open]'), function (d) { d.showModal(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close-dialog]'), function (b) {
+    b.addEventListener('click', function () { b.closest('dialog').close(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d) { d.close(); } });
   });
 })();

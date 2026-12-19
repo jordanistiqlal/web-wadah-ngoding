@@ -184,13 +184,13 @@ $hasReorder = $typeFilter === '' && $catFilter === '' && count($all) > 1 && $can
   <section class="lg:col-span-5" aria-label="Daftar entri perjalanan">
     <div role="group" aria-label="Filter jenis" class="mb-3 flex flex-wrap gap-2">
       <?php foreach (['' => 'Semua'] + $TYPES as $tk => $tl): $on = $typeFilter === $tk; ?>
-        <a href="<?= e($listUrl(array_filter(['type' => $tk, 'cat' => $catFilter]))) ?>" class="<?= e($on ? 'badge-amber' : 'badge-neutral hover:border-accent') ?> px-3 py-1" <?= $on ? 'aria-current="true"' : '' ?>><?= e($tl) ?></a>
+        <a href="<?= e($listUrl(array_filter(['type' => $tk, 'cat' => $catFilter]))) ?>" class="<?= e($on ? 'badge-primary' : 'badge-neutral hover:border-muted') ?> px-3 py-1" <?= $on ? 'aria-current="true"' : '' ?>><?= e($tl) ?></a>
       <?php endforeach; ?>
     </div>
     <?php if ($cats): ?>
       <div role="group" aria-label="Filter kategori" class="mb-3 flex flex-wrap gap-2">
         <?php foreach (['' => ['label_id' => 'Semua kategori', 'color' => '']] + $catMap as $ck => $c): $on = $catFilter === $ck; ?>
-          <a href="<?= e($listUrl(array_filter(['type' => $typeFilter, 'cat' => $ck]))) ?>" class="<?= e($on ? 'badge-amber' : 'badge-neutral hover:border-accent') ?> inline-flex items-center gap-1.5 px-3 py-1" <?= $on ? 'aria-current="true"' : '' ?>>
+          <a href="<?= e($listUrl(array_filter(['type' => $typeFilter, 'cat' => $ck]))) ?>" class="<?= e($on ? 'badge-primary' : 'badge-neutral hover:border-muted') ?> inline-flex items-center gap-1.5 px-3 py-1" <?= $on ? 'aria-current="true"' : '' ?>>
             <?php if ($ck !== ''): ?><span class="inline-block h-2 w-2 rounded-full" style="background:<?= e(ExperienceCategoryService::validColor($c['color']) ?? ExperienceCategoryService::DEFAULT_COLOR) ?>"></span><?php endif; ?><?= e($c['label_id']) ?>
           </a>
         <?php endforeach; ?>
@@ -207,7 +207,7 @@ $hasReorder = $typeFilter === '' && $catFilter === '' && count($all) > 1 && $can
             $titles = array_values(array_filter(array_map(static fn ($p) => $p['title']['id'] ?: $p['title']['en'], $h['positions'])));
             $st = $x['translation_status'] ?? [];
             ?>
-          <li data-id="<?= e($x['id']) ?>" class="<?= e(cx('card flex items-start gap-3 p-3', $sel ? 'border-accent bg-amber-soft' : '')) ?>">
+          <li data-id="<?= e($x['id']) ?>" class="<?= e(cx('card flex items-start gap-3 p-3', $sel ? 'border-primary bg-primary-soft' : '')) ?>">
             <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-text-secondary" title="<?= e($TYPES[$x['type'] ?? ''] ?? '') ?>"><?= icon($typeIcon[$x['type'] ?? ''] ?? 'building-2') ?></span>
             <a href="<?= e($listUrl(array_filter(['id' => $x['id'], 'type' => $typeFilter, 'cat' => $catFilter]))) ?>" class="min-w-0 flex-1" <?= $sel ? 'aria-current="true"' : '' ?>>
               <span class="flex items-center gap-2">
@@ -218,11 +218,11 @@ $hasReorder = $typeFilter === '' && $catFilter === '' && count($all) > 1 && $can
               <span class="mt-0.5 inline-flex items-center gap-1.5 text-label-sm text-text-secondary">
                 <span class="inline-block h-2 w-2 rounded-full" style="background:<?= e(ExperienceCategoryService::validColor($xc['color'] ?? null) ?? ExperienceCategoryService::DEFAULT_COLOR) ?>"></span><?= e($xc['label_id'] ?? $catOf($x)) ?><?= $xc && !$xc['visible'] ? ' (disembunyikan)' : '' ?>
               </span>
-              <span class="block truncate text-body-sm text-text-secondary"><?= e($titles ? implode(', ', $titles) : '—') ?></span>
+              <span class="block truncate text-body-sm text-text-secondary"><?= e($titles ? implode(', ', $titles) : 'Posisi belum diisi') ?></span>
               <span class="mt-1 flex flex-wrap items-center gap-2 text-label-sm text-text-secondary">
                 <span><?= e(JourneyService::rangeLabel($x)) ?></span>
                 <?php foreach (array_keys($LOCALES) as $loc): $ok = !empty($st[$loc]); ?>
-                  <span class="<?= e($ok ? 'badge-success' : 'badge-neutral') ?>"><?= e(strtoupper($loc)) ?> <?= $ok ? '✓' : '—' ?></span>
+                  <span class="<?= e($ok ? 'badge-success' : 'badge-neutral') ?>"><?= e(strtoupper($loc)) ?> <?= $ok ? '✓' : 'belum' ?></span>
                 <?php endforeach; ?>
               </span>
             </a>
@@ -257,14 +257,14 @@ $hasReorder = $typeFilter === '' && $catFilter === '' && count($all) > 1 && $can
 
       <div class="flex items-center justify-between">
         <h2 class="font-headline text-title-md text-text-primary"><?= $editing ? 'Ubah entri' : 'Entri baru' ?></h2>
-        <?php if ($editing): ?><?php component('badge', ['label' => $TYPES[$item['type']] ?? '—', 'variant' => 'amber']); ?><?php endif; ?>
+        <?php if ($editing): ?><?php component('badge', ['label' => $TYPES[$item['type']] ?? 'Entri', 'variant' => 'primary']); ?><?php endif; ?>
       </div>
 
       <fieldset class="flex flex-col gap-1">
         <legend class="field-label mb-1">Jenis <span class="text-danger" aria-hidden="true">*</span></legend>
         <div class="inline-flex w-fit overflow-hidden rounded border border-border" role="radiogroup">
           <?php foreach ($TYPES as $tk => $tl): ?>
-            <label class="cursor-pointer px-4 py-2 text-label-md font-label text-text-secondary has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
+            <label class="cursor-pointer px-4 py-2 text-label-md font-label text-text-secondary has-[:checked]:bg-primary has-[:checked]:text-on-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary">
               <input type="radio" name="type" value="<?= e($tk) ?>" data-type-radio class="sr-only"<?= $item['type'] === $tk ? ' checked' : '' ?>><?= e($tl) ?>
             </label>
           <?php endforeach; ?>
@@ -320,7 +320,7 @@ $hasReorder = $typeFilter === '' && $catFilter === '' && count($all) > 1 && $can
         <div class="mb-3 flex items-center justify-between">
           <div role="tablist" aria-label="Bahasa konten" class="inline-flex overflow-hidden rounded border border-border">
             <?php $first = true; foreach ($LOCALES as $lk => $ll): ?>
-              <button type="button" role="tab" id="tab-<?= e($lk) ?>" aria-controls="panel-<?= e($lk) ?>" aria-selected="<?= $first ? 'true' : 'false' ?>" tabindex="<?= $first ? '0' : '-1' ?>" data-lang-tab="<?= e($lk) ?>" class="px-4 py-2 text-label-md font-label text-text-secondary aria-selected:bg-accent aria-selected:text-on-accent"><?= e($ll) ?></button>
+              <button type="button" role="tab" id="tab-<?= e($lk) ?>" aria-controls="panel-<?= e($lk) ?>" aria-selected="<?= $first ? 'true' : 'false' ?>" tabindex="<?= $first ? '0' : '-1' ?>" data-lang-tab="<?= e($lk) ?>" class="px-4 py-2 text-label-md font-label text-text-secondary aria-selected:bg-primary aria-selected:text-on-primary"><?= e($ll) ?></button>
             <?php $first = false; endforeach; ?>
           </div>
         </div>

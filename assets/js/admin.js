@@ -19,7 +19,7 @@
       el.className = 'toast ' + BORDER[type];
       el.setAttribute('role', type === 'error' ? 'alert' : 'status');
       el.innerHTML = ICONS[type] + '<p class="flex-1 text-body-sm text-text-primary"></p>' +
-        '<button type="button" class="text-text-secondary hover:text-text-primary" aria-label="Tutup notifikasi">✕</button>';
+        '<button type="button" class="toast-close" aria-label="Tutup notifikasi">✕</button>';
       el.querySelector('p').textContent = message; // textContent: aman dari XSS
       var close = function () { if (el.parentNode) { el.parentNode.removeChild(el); } };
       el.querySelector('button').addEventListener('click', close);
@@ -51,18 +51,43 @@
   // ---- Drawer sidebar (< lg) ---------------------------------------------
   var sidebar = document.getElementById('sidebar');
   var overlay = document.getElementById('sidebar-overlay');
+  // Tertutup di layar sempit: sidebar `inert` (tidak bisa difokus/dibaca). Terbuka: fokus masuk, Tab terkunci di dalam, fokus kembali saat tutup.
+  var wide = window.matchMedia('(min-width: 1024px)');
+  var opener = null;
+  function drawerOpen() { return !!sidebar && !sidebar.classList.contains('-translate-x-full'); }
+  function syncInert() { if (sidebar) { sidebar.inert = !wide.matches && !drawerOpen(); } }
   function setDrawer(open) {
     if (!sidebar) { return; }
     sidebar.classList.toggle('-translate-x-full', !open);
     if (overlay) { overlay.classList.toggle('hidden', !open); }
-    document.body.classList.toggle('overflow-hidden', open && window.innerWidth < 1024);
+    document.body.classList.toggle('overflow-hidden', open && !wide.matches);
+    syncInert();
+    if (open && !wide.matches) {
+      var first = sidebar.querySelector('nav a[href], nav button');
+      if (first) { first.focus(); }
+    } else if (!open && opener) {
+      opener.focus();
+      opener = null;
+    }
   }
+  syncInert();
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-sidebar-open]')) { setDrawer(true); }
+    var o = e.target.closest('[data-sidebar-open]');
+    if (o) { opener = o; setDrawer(true); }
     else if (e.target.closest('[data-sidebar-close]')) { setDrawer(false); }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setDrawer(false); } });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 1024) { setDrawer(false); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawerOpen()) { setDrawer(false); return; }
+    if (e.key !== 'Tab' || !drawerOpen() || wide.matches) { return; }
+    var f = sidebar.querySelectorAll('a[href], button:not(:disabled)');
+    if (!f.length) { return; }
+    var a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    else if (!sidebar.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+  });
+  var onWide = function () { if (wide.matches) { opener = null; setDrawer(false); } else { syncInert(); } };
+  if (wide.addEventListener) { wide.addEventListener('change', onWide); } else { wide.addListener(onWide); }
 
   // ---- Konfirmasi hapus: ketik nama item ---------------------------------
   var dlg = document.getElementById('confirm-delete');

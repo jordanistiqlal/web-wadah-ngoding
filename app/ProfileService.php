@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 final class ProfileService
 {
-    public const AVAILABILITY = ['' => '— Tidak ditampilkan —', 'open_to_work' => 'Terbuka untuk bekerja', 'freelance' => 'Menerima freelance', 'unavailable' => 'Tidak tersedia'];
+    public const AVAILABILITY = ['' => 'Tidak ditampilkan', 'open_to_work' => 'Terbuka untuk bekerja', 'freelance' => 'Menerima freelance', 'unavailable' => 'Tidak tersedia'];
     /** Platform baku; tautan lain yang sudah ada di API tetap dipertahankan sebagai baris tambahan. */
     public const SOCIALS = ['github' => 'GitHub', 'linkedin' => 'LinkedIn', 'instagram' => 'Instagram', 'x' => 'X / Twitter', 'youtube' => 'YouTube', 'website' => 'Website'];
     private const KEY_RE = '/^[a-z0-9_-]{1,30}$/';

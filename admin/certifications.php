@@ -102,16 +102,16 @@ if ($loadError): ?><div role="alert" class="mb-4 rounded-md border border-danger
     <?php else: ?>
       <ul class="flex flex-col gap-2">
         <?php foreach ($rows as $i => $r): $sel = $editing && $selectedId === $r['id']; ?>
-          <li class="<?= e(cx('card flex items-start gap-3 p-3', $sel ? 'border-accent bg-amber-soft' : '')) ?>">
+          <li class="<?= e(cx('card flex items-start gap-3 p-3', $sel ? 'border-primary bg-primary-soft' : '')) ?>">
             <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-text-secondary"><?= icon('award') ?></span>
             <a href="<?= e($self(['id' => $r['id']])) ?>" class="min-w-0 flex-1" <?= $sel ? 'aria-current="true"' : '' ?>>
               <span class="flex items-center gap-2">
                 <span class="truncate text-label-lg font-label text-text-primary"><?= e($r['name']) ?></span>
                 <?php if (!$r['visible']): ?><span class="badge-neutral">Disembunyikan</span><?php endif; ?>
               </span>
-              <span class="block truncate text-body-sm text-text-secondary"><?= e($r['issuer'] ?: '—') ?></span>
+              <span class="block truncate text-body-sm text-text-secondary"><?= e($r['issuer'] ?: 'Penerbit belum diisi') ?></span>
               <span class="mt-1 flex flex-wrap items-center gap-2 text-label-sm text-text-secondary">
-                <span class="badge-amber"><?= e($CATS[$r['category']] ?? $r['category']) ?></span>
+                <span class="badge-neutral"><?= e($CATS[$r['category']] ?? $r['category']) ?></span>
                 <?php if ($r['score'] !== ''): ?><span class="tabular-nums"><?= e($r['score']) ?><?= $r['score_max'] !== '' ? ' / ' . e($r['score_max']) : '' ?></span><?php endif; ?>
                 <?php if ($r['issued_at'] !== ''): ?><span><?= e(substr($r['issued_at'], 0, 4)) ?></span><?php endif; ?>
               </span>
@@ -142,7 +142,7 @@ if ($loadError): ?><div role="alert" class="mb-4 rounded-md border border-danger
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <?php component('field', ['name' => 'category', 'label' => 'Kategori', 'type' => 'select', 'required' => true, 'options' => $CATS, 'value' => $item['category'], 'error' => $err('category')]); ?>
         <?php
-        $langOptions = ['' => '— Tidak terkait —'];
+        $langOptions = ['' => 'Tidak terkait'];
         foreach ($langs as $l) { $langOptions[(string) $l['id']] = ($l['name_id'] ?: ($l['name_en'] ?: $l['code'])) . ' (' . $l['code'] . ')'; }
         component('field', ['name' => 'language_skill_id', 'label' => 'Bahasa terkait', 'type' => 'select', 'options' => $langOptions, 'value' => $item['language_skill_id'], 'error' => $err('language_skill_id'), 'hint' => 'Hanya dipakai untuk kategori Bahasa.']); ?>
         <div class="sm:col-span-2"><?php component('field', ['name' => 'name', 'label' => 'Nama sertifikasi', 'value' => $item['name'], 'required' => true, 'error' => $err('name'), 'attrs' => ['maxlength' => '255']]); ?></div>

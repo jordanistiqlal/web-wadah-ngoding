@@ -7,19 +7,20 @@
 require __DIR__ . '/../app/bootstrap.php';
 Auth::require();
 Csrf::enforce();
+require __DIR__ . '/_layout.php';
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : null;
-if ($id !== null && $id < 1) { http_response_code(404); exit('Project tidak ditemukan.'); }
+if ($id !== null && $id < 1) { admin_fail(404, 'Project tidak ditemukan', 'Alamat project ini tidak valid.'); }
 
 $project = null;
 try {
     if ($id !== null) {
         $project = ProjectRepository::find($id);
-        if (!$project) { http_response_code(404); exit('Project tidak ditemukan.'); }
+        if (!$project) { admin_fail(404, 'Project tidak ditemukan', 'Project ini tidak ada atau sudah dihapus.'); }
     }
 } catch (Throwable $e) {
     error_log('project-form.php: ' . $e->getMessage());
-    http_response_code(500); exit('Database tidak dapat dibaca.');
+    admin_fail(500, 'Database tidak dapat dibaca', 'Muat ulang halaman. Jika masih gagal, periksa koneksi database.');
 }
 
 // Nilai awal form
@@ -100,7 +101,6 @@ $coverUrl = $project ? S3Storage::presignedUrl($project['gambar']) : '';
 $isEdit = $project !== null;
 $title = $isEdit ? 'Ubah project' : 'Tambah project';
 
-require __DIR__ . '/_layout.php';
 layout_begin([
     'title'       => $title,
     'subtitle'    => $isEdit ? stored_text($project['app']) : 'Isi data project lalu simpan',
@@ -139,8 +139,8 @@ layout_begin([
         <legend class="field-label">Kategori <span class="text-danger" aria-hidden="true">*</span></legend>
         <div class="flex flex-wrap gap-2" id="cat-group">
           <?php foreach (ProjectRepository::CATEGORIES as $cat): $on = in_array($cat, $form['jenis'], true); ?>
-            <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-body-sm text-text-primary has-[:checked]:border-accent has-[:checked]:bg-primary-soft">
-              <input type="checkbox" name="jenis[]" value="<?= e($cat) ?>" class="rounded border-border text-accent focus:ring-accent"<?= $on ? ' checked' : '' ?>>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-body-sm text-text-primary has-[:checked]:border-primary has-[:checked]:bg-primary-soft">
+              <input type="checkbox" name="jenis[]" value="<?= e($cat) ?>" class="rounded border-border text-primary focus:ring-primary"<?= $on ? ' checked' : '' ?>>
               <span><?= e($cat) ?></span>
             </label>
           <?php endforeach; ?>
@@ -164,7 +164,7 @@ layout_begin([
 
       <fieldset class="flex flex-col gap-2" id="metrics-box" data-max="<?= (int) ProjectValidator::MAX_METRICS ?>">
         <legend class="field-label">Hasil / metrik (opsional)</legend>
-        <p class="field-hint">Angka yang menunjukkan hasil, mis. <em>40%</em> — waktu input data turun. Maks <?= (int) ProjectValidator::MAX_METRICS ?>.</p>
+        <p class="field-hint">Angka yang menunjukkan hasil, mis. <em>40%</em> untuk waktu input data turun. Maks <?= (int) ProjectValidator::MAX_METRICS ?>.</p>
         <div id="metrics-rows" class="flex flex-col gap-2">
           <?php foreach ($form['metrics'] as $i => $m): ?>
             <div class="flex gap-2" data-metric>
@@ -220,8 +220,8 @@ layout_begin([
       <h2 id="s-pub" class="font-headline text-title-md text-text-primary">5. Publikasi</h2>
       <fieldset class="flex flex-col gap-2">
         <legend class="sr-only">Visibilitas</legend>
-        <label class="flex items-start gap-2 text-body-sm"><input type="radio" name="visibility" value="public" class="mt-0.5 text-accent focus:ring-accent"<?= $form['visibility'] === 'public' ? ' checked' : '' ?> data-preview="visibility"><span><strong class="font-label">Publik</strong> — tampil di Ideghonam dan API.</span></label>
-        <label class="flex items-start gap-2 text-body-sm"><input type="radio" name="visibility" value="private" class="mt-0.5 text-accent focus:ring-accent"<?= $form['visibility'] === 'private' ? ' checked' : '' ?> data-preview="visibility"><span><strong class="font-label">Privat</strong> — hanya terlihat di admin.</span></label>
+        <label class="flex items-start gap-2 text-body-sm"><input type="radio" name="visibility" value="public" class="mt-0.5 text-primary focus:ring-primary"<?= $form['visibility'] === 'public' ? ' checked' : '' ?> data-preview="visibility"><span><strong class="font-label">Publik</strong>: tampil di Ideghonam dan API.</span></label>
+        <label class="flex items-start gap-2 text-body-sm"><input type="radio" name="visibility" value="private" class="mt-0.5 text-primary focus:ring-primary"<?= $form['visibility'] === 'private' ? ' checked' : '' ?> data-preview="visibility"><span><strong class="font-label">Privat</strong>: hanya terlihat di admin.</span></label>
       </fieldset>
       <div class="flex justify-end gap-2.5 pt-2">
         <?php component('button', ['label' => 'Batal', 'variant' => 'secondary', 'href' => url('admin/projects')]); ?>
@@ -254,7 +254,7 @@ layout_begin([
         <h2 class="font-headline text-title-sm text-text-primary">Kelengkapan</h2>
         <span id="ck-pct" class="text-label-sm font-label tabular-nums text-text-primary">0% lengkap</span>
       </div>
-      <div class="h-2 w-full overflow-hidden rounded-full border border-border bg-surface"><div id="ck-bar" class="h-full rounded-full bg-accent" style="width:0%"></div></div>
+      <div class="h-2 w-full overflow-hidden rounded-full border border-border bg-surface"><div id="ck-bar" class="h-full rounded-full bg-primary" style="width:0%"></div></div>
       <ul id="ck-list" class="flex flex-col gap-2 pt-1 text-body-sm"></ul>
     </section>
   </aside>

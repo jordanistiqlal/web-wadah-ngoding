@@ -48,6 +48,18 @@ function admin_menu(): array
     ];
 }
 
+/** Halaman galat berlayout penuh (menggantikan exit() teks polos). Mengakhiri request. */
+function admin_fail(int $code, string $title, string $text, string $backLabel = 'Kembali ke daftar project', string $backHref = 'admin/projects'): void
+{
+    http_response_code($code);
+    layout_begin(['title' => $title, 'active' => 'projects']);
+    echo '<div role="alert">';
+    component('empty-state', ['title' => $title, 'text' => $text, 'icon' => 'alert-circle', 'actionLabel' => $backLabel, 'actionHref' => url($backHref), 'actionIcon' => 'chevron-left']);
+    echo '</div>';
+    layout_end();
+    exit;
+}
+
 /** Jumlah project (BACA, dari DB). null jika DB tidak tersedia, badge disembunyikan. */
 function admin_project_count(): ?int
 {
@@ -76,7 +88,7 @@ function layout_begin(array $o): void
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
   <meta name="csrf-token" content="<?= e(Csrf::token()) ?>">
-  <title><?= e($title) ?> — Ideghonam Admin</title>
+  <title><?= e($title) ?> | Ideghonam Admin</title>
   <link rel="icon" type="image/png" href="<?= e(url('img/ngo2.png')) ?>">
   <link rel="preload" href="<?= e(url('assets/fonts/inter-latin-400-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="<?= e(url('assets/fonts/barlow-latin-700-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
@@ -129,7 +141,7 @@ function layout_begin(array $o): void
       <?php if ($user['avatar']): ?>
         <img src="<?= e($user['avatar']) ?>" alt="" class="h-8 w-8 shrink-0 rounded-full border border-border bg-surface object-cover">
       <?php else: ?>
-        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-soft text-label-md font-label text-on-amber-soft" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($user['name'], 0, 1))) ?></span>
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-label-md font-label text-on-primary-soft" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($user['name'], 0, 1))) ?></span>
       <?php endif; ?>
       <div class="min-w-0">
         <p class="truncate text-label-md font-label text-text-primary"><?= e($user['name']) ?></p>
