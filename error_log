@@ -1,0 +1,259 @@
+[11-Dec-2025 12:15:15 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:15:15 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:15:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/ideghona/public_html/function.php:10
+Stack trace:
+#0 /home/ideghona/public_html/index.php(2): require()
+#1 {main}
+  thrown in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:15:19 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:15:19 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:15:19 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/ideghona/public_html/function.php:10
+Stack trace:
+#0 /home/ideghona/public_html/index.php(2): require()
+#1 {main}
+  thrown in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:16:20 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:16:20 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:16:20 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/ideghona/public_html/function.php:10
+Stack trace:
+#0 /home/ideghona/public_html/index.php(2): require()
+#1 {main}
+  thrown in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:16:24 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:16:24 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/ideghona/public_html/function.php on line 10
+[11-Dec-2025 12:16:24 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/ideghona/public_html/function.php:10
+Stack trace:
+#0 /home/ideghona/public_html/index.php(2): require()
+#1 {main}
+  thrown in /home/ideghona/public_html/function.php on line 10
+[11-Feb-2026 23:14:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/ideghona/public_html/function.php:21
+Stack trace:
+#0 /home/ideghona/public_html/function.php(21): mysqli_connect()
+#1 /home/ideghona/public_html/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 21
+[19-Feb-2026 18:24:02 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/ideghona/public_html/function.php:21
+Stack trace:
+#0 /home/ideghona/public_html/function.php(21): mysqli_connect()
+#1 /home/ideghona/public_html/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 21
+[19-Feb-2026 18:28:22 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /home/ideghona/public_html/function.php:21
+Stack trace:
+#0 /home/ideghona/public_html/function.php(21): mysqli_connect()
+#1 /home/ideghona/public_html/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 21
+[19-Feb-2026 18:28:27 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /home/ideghona/public_html/function.php:21
+Stack trace:
+#0 /home/ideghona/public_html/function.php(21): mysqli_connect()
+#1 /home/ideghona/public_html/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 21
+[01-Mar-2026 23:21:56 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /home/ideghona/public_html/function.php:21
+Stack trace:
+#0 /home/ideghona/public_html/function.php(21): mysqli_connect()
+#1 /home/ideghona/public_html/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 21
+[06-Apr-2026 00:26:31 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /home/ideghona/public_html/function.php:21
+Stack trace:
+#0 /home/ideghona/public_html/function.php(21): mysqli_connect()
+#1 /home/ideghona/public_html/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 21
+[14-Apr-2026 23:32:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''' at line 1 in /home/ideghona/public_html/function.php:25
+Stack trace:
+#0 /home/ideghona/public_html/function.php(25): mysqli_query()
+#1 /home/ideghona/public_html/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 25
+[24-Apr-2026 03:01:26 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Resource temporarily unavailable in /home/ideghona/public_html/function.php:21
+Stack trace:
+#0 /home/ideghona/public_html/function.php(21): mysqli_connect()
+#1 /home/ideghona/public_html/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/public_html/function.php on line 21
+[11-Sep-2026 07:07:56 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[11-Sep-2026 07:07:56 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[11-Sep-2026 07:09:54 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[11-Sep-2026 07:09:54 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[11-Sep-2026 19:38:15 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[11-Sep-2026 19:38:15 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[11-Sep-2026 19:40:12 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[11-Sep-2026 19:40:12 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[12-Sep-2026 07:39:09 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[12-Sep-2026 07:39:09 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[12-Sep-2026 07:41:10 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[12-Sep-2026 07:41:10 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[12-Sep-2026 19:39:40 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[12-Sep-2026 19:39:40 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[12-Sep-2026 19:41:40 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[12-Sep-2026 19:41:40 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[13-Sep-2026 00:52:58 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[13-Sep-2026 00:52:58 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[13-Sep-2026 02:20:29 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[13-Sep-2026 02:20:29 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[13-Sep-2026 07:41:14 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[13-Sep-2026 07:41:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[13-Sep-2026 07:43:14 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[13-Sep-2026 07:43:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ''' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'x'='x' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:44 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' OR 1=1' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:45 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' UNION SELECT null--' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:46 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' UNION SELECT 1,2,3--' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:47 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' UNION SELECT @@version,user(),database()--' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:48 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' UNION SELECT table_name,column_name FROM information_schema.columns--' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:50 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ':',password) FROM users--' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:51 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' UNION ALL SELECT null,schema_name FROM information_schema.schemata--' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[16-Sep-2026 22:25:53 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' AND (SELECT 1 FROM(SELECT COUNT(*),CONCAT(USER(),FLOOR(RAND(0)*2))x FROM in...' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[14-Oct-2026 10:38:01 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[14-Oct-2026 10:38:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[17-Nov-2026 21:36:42 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[17-Nov-2026 21:36:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[19-Nov-2026 05:29:13 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/ideghona/projects.ideghonam.com/function.php:21
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(21): mysqli_connect()
+#1 /home/ideghona/projects.ideghonam.com/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 21
+[01-Dec-2026 03:50:19 UTC] PHP Warning:  Undefined array key "id" in /home/ideghona/projects.ideghonam.com/detail.php on line 4
+[01-Dec-2026 03:50:19 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1 in /home/ideghona/projects.ideghonam.com/function.php:25
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(25): mysqli_query()
+#1 /home/ideghona/projects.ideghonam.com/detail.php(5): query()
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 25
+[11-Dec-2026 16:15:26 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Resource temporarily unavailable in /home/ideghona/projects.ideghonam.com/function.php:21
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(21): mysqli_connect()
+#1 /home/ideghona/projects.ideghonam.com/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 21
+[11-Dec-2026 16:16:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Resource temporarily unavailable in /home/ideghona/projects.ideghonam.com/function.php:21
+Stack trace:
+#0 /home/ideghona/projects.ideghonam.com/function.php(21): mysqli_connect()
+#1 /home/ideghona/projects.ideghonam.com/index.php(2): require('/home/ideghona/...')
+#2 {main}
+  thrown in /home/ideghona/projects.ideghonam.com/function.php on line 21
