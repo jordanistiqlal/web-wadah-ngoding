@@ -1,5 +1,40 @@
+# --- Blokir akses web ke file/folder non-publik (rahasia, dokumen, kode, dependensi) ---
+<FilesMatch "^(\.env.*|\.git.*|composer\.(json|lock)|package(-lock)?\.json|tailwind\.config\.js|.*\.(md|sql|log|bak))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     RewriteEngine on
+
+    # Folder non-publik: 403 (halaman admin/ dan assets/ tidak termasuk)
+    RewriteRule ^(docs|designs|vendor|node_modules|src|tests|app|\.git)(/|$) - [F,L]
+
+    # Alamat lama -> alamat baru (halaman detail kini modal; dashboard lama -> admin). %1 = folder aplikasi.
+    RewriteCond %{REQUEST_URI} ^(.*)/(?:detail|galeri|dashboard)(?:\.php)?$
+    RewriteRule ^ - [E=APPBASE:%1]
+    RewriteCond %{QUERY_STRING} (?:^|&)id=(\d+)
+    RewriteRule ^detail(\.php)?$ %{ENV:APPBASE}/?project=%1 [R=301,L,QSD]
+    RewriteRule ^(detail|galeri)(\.php)?$ %{ENV:APPBASE}/ [R=301,L,QSA]
+    RewriteCond %{QUERY_STRING} (?:^|&)edit=(\d+)
+    RewriteRule ^dashboard(\.php)?$ %{ENV:APPBASE}/admin/project-form?id=%1 [R=301,L,QSD]
+    RewriteRule ^dashboard(\.php)?$ %{ENV:APPBASE}/admin/projects [R=301,L]
+
+    # URL bersih: permintaan GET/HEAD ke "xxx.php" dialihkan ke "xxx" (index.php -> folder). POST tidak dialihkan (body hilang).
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s([^\s?]*/)index\.php[\s?]
+    RewriteRule ^ %1 [R=301,L]
+    RewriteCond %{REQUEST_URI} !/public-api\.php$
+    RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s([^\s?]+)\.php[\s?]
+    RewriteRule ^ %1 [R=301,L]
+
+    # API publik portofolio (baca saja): /profile, /stats, /projects/{slug}, dst.
+    RewriteRule ^(profile|cv|stats|experiences|languages|certifications|technologies|projects)(/[^/]*)?/?$ public-api.php [L,QSA]
+
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.php -f
     RewriteRule ^(.*)$ $1.php

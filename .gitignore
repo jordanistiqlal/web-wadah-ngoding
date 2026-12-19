@@ -1,3 +1,9 @@
 .env
 /vendor
 /bc
+/node_modules
+/designs
+/docs
+/.trash
+/.claude
+.htaccess

@@ -97,7 +97,7 @@ Masalahnya: kalau admin PHP dan API JS sama-sama menulis langsung ke DB untuk se
 > Migrasi data: tag lama (teks) dipetakan ke `technologies`. Duplikat seperti "Vuejs" dan "Vue.js" digabung. Sediakan skrip mapping + laporan tag yang tidak cocok.
 
 ### Journey
-`experiences`: `id`, `type` (work, education, internship), `organization`, `logo_url`, `location`, `website_url`, `start_date`, `end_date` (nullable), `is_current`, `visible`, `sort_order`
+`experiences`: `id`, `type` (work, education, others), `organization`, `logo_url`, `location`, `website_url`, `start_date`, `end_date` (nullable), `is_current`, `visible`, `sort_order`
 
 `experience_positions`: `id`, `experience_id`, `start_date`, `end_date`, `sort`, + translasi `title` (mendukung promosi di satu perusahaan, misalnya Sekawan Media)
 
@@ -114,7 +114,7 @@ Masalahnya: kalau admin PHP dan API JS sama-sama menulis langsung ke DB untuk se
 `profile` (1 baris): `full_name`, `photo_url`, `email`, `availability` (open_to_work, freelance, unavailable), `socials` (JSON), `cv_url_id`, `cv_url_en`, + `profile_translations` (`headline`, `summary`)
 
 ### Statistik (dihitung, tidak disimpan)
-`years_experience` (dari experience bertipe `work` + `internship`), `total_projects` (publik), `total_technologies`, `research_count` (project kategori research), `projects_per_technology`.
+`years_experience` (dari experience bertipe `work` + `others`), `total_projects` (publik), `total_technologies`, `research_count` (project kategori research), `projects_per_technology`.
 
 ## 8. Kontrak API ringkas
 Detail lengkap ada di `PRD-api.md`.
