@@ -105,6 +105,7 @@ layout_begin([
     'title'       => $title,
     'subtitle'    => $isEdit ? stored_text($project['app']) : 'Isi data project lalu simpan',
     'active'      => 'projects',
+    'fab'         => ['label' => 'Simpan', 'icon' => 'check', 'form' => 'project-form'],
     'breadcrumbs' => [['label' => 'Project', 'href' => url('admin/projects')], ['label' => $title]],
     'actions'     => function () {
         component('button', ['label' => 'Batal', 'variant' => 'secondary', 'href' => url('admin/projects')]);

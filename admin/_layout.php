@@ -171,22 +171,32 @@ function layout_begin(array $o): void
           </div>
         </div>
         <?php if (!empty($o['actions']) && is_callable($o['actions'])): ?>
-          <div class="flex items-center gap-2.5"><?php ($o['actions'])(); ?></div>
+          <div class="flex items-center gap-2.5<?= !empty($o['fab']) ? ' max-md:hidden' : '' ?>"><?php ($o['actions'])(); ?></div>
         <?php endif; ?>
       </div>
     </header>
 
-    <main class="flex-1 p-6">
+    <main class="flex-1 p-6<?= !empty($o['fab']) ? ' max-md:pb-24' : '' ?>">
 <?php
 }
 
 function layout_end(): void
 {
     $flash = flash_pull();
+    $o = $GLOBALS['__layout'] ?? [];
     ?>
     </main>
   </div>
 </div>
+
+<?php if (!empty($o['fab'])): $fab = $o['fab']; $fabCls = 'btn-primary fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30 h-14 gap-2 rounded-full px-5 shadow-lg md:hidden'; ?>
+  <!-- FAB mobile: aksi utama header dipindah ke sini agar header ringkas -->
+  <?php if (!empty($fab['href'])): ?>
+    <a href="<?= e($fab['href']) ?>" class="<?= e($fabCls) ?>"><?= icon($fab['icon'] ?? 'plus') ?><span><?= e($fab['label']) ?></span></a>
+  <?php else: ?>
+    <button type="submit" form="<?= e($fab['form'] ?? '') ?>" class="<?= e($fabCls) ?>"><?= icon($fab['icon'] ?? 'check') ?><span><?= e($fab['label']) ?></span></button>
+  <?php endif; ?>
+<?php endif; ?>
 
 <!-- Area toast (aria-live) -->
 <div id="toast-region" class="pointer-events-none fixed bottom-4 right-4 z-[60] flex flex-col gap-2" role="region" aria-live="polite" aria-label="Notifikasi"></div>

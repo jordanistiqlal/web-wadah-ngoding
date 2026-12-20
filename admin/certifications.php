@@ -79,6 +79,8 @@ if ($item === null) {
     if ($item === null) { $item = CertificationService::blank(); $selectedId = null; }
 }
 $editing = $selectedId !== null;
+// Mobile: daftar dan editor bergantian (master-detail), bukan bertumpuk
+$mobileEditor = isset($_GET['new']) || isset($_GET['id']) || ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
 
 $consumed = [];
 $err = static function (string $key) use (&$errors, &$consumed): ?string {
@@ -91,12 +93,13 @@ layout_begin([
     'title' => 'Sertifikasi',
     'subtitle' => 'Sertifikat bahasa, teknis, dan kursus di portfolio',
     'active' => 'certifications',
+    'fab' => $mobileEditor ? ['label' => 'Simpan', 'icon' => 'check', 'form' => 'cert-form'] : ['label' => 'Tambah', 'icon' => 'plus', 'href' => $self(['new' => 1])],
     'actions' => function () use ($self) { component('button', ['label' => 'Tambah sertifikasi', 'variant' => 'primary', 'icon' => 'plus', 'href' => $self(['new' => 1])]); },
 ]);
 if ($loadError): ?><div role="alert" class="mb-4 rounded-md border border-danger bg-danger-soft p-3.5 text-body-sm text-on-danger-soft"><?= e($loadError) ?></div><?php endif; ?>
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-  <section class="lg:col-span-5" aria-label="Daftar sertifikasi">
+  <section class="<?= e(cx('lg:col-span-5', $mobileEditor ? 'max-lg:hidden' : '')) ?>" aria-label="Daftar sertifikasi">
     <?php if (!$rows): ?>
       <?php component('empty-state', ['title' => 'Belum ada sertifikasi', 'text' => $canWrite ? 'Tambahkan lewat tombol “Tambah sertifikasi”.' : 'Daftar akan muncul setelah API tersambung.', 'icon' => 'award']); ?>
     <?php else: ?>
@@ -131,8 +134,9 @@ if ($loadError): ?><div role="alert" class="mb-4 rounded-md border border-danger
     <?php endif; ?>
   </section>
 
-  <section class="lg:col-span-7" aria-label="Editor sertifikasi">
-    <form method="post" action="<?= e($editing ? $self(['id' => $selectedId]) : $self(['new' => 1])) ?>" class="card flex flex-col gap-5 p-5" novalidate>
+  <section class="<?= e(cx('lg:col-span-7', $mobileEditor ? '' : 'max-lg:hidden')) ?>" aria-label="Editor sertifikasi">
+    <a href="<?= e($self()) ?>" class="btn-ghost btn-sm -ml-2 mb-3 lg:hidden"><?= icon('chevron-left') ?><span>Kembali ke daftar</span></a>
+    <form id="cert-form" method="post" action="<?= e($editing ? $self(['id' => $selectedId]) : $self(['new' => 1])) ?>" class="card flex flex-col gap-5 p-5" novalidate>
       <?= csrf_field() ?>
       <input type="hidden" name="_action" value="save">
       <input type="hidden" name="id" value="<?= e($selectedId ?? '') ?>">

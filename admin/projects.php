@@ -66,6 +66,7 @@ layout_begin([
     'title'    => 'Project',
     'subtitle' => 'Kelola semua project di Ideghonam',
     'active'   => 'projects',
+    'fab'      => ['label' => 'Tambah', 'icon' => 'plus', 'href' => url('admin/project-form')],
     'actions'  => function () {
         component('button', ['label' => 'Lihat galeri publik', 'variant' => 'secondary', 'href' => url(''), 'attrs' => ['target' => '_blank', 'rel' => 'noopener']]);
         component('button', ['label' => 'Tambah project', 'variant' => 'primary', 'icon' => 'plus', 'href' => url('admin/project-form')]);
@@ -144,53 +145,54 @@ $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'
       ? ['title' => 'Tidak ada project yang cocok', 'text' => 'Ubah kata kunci atau reset filter.', 'icon' => 'search', 'actionLabel' => null]
       : ['title' => 'Belum ada project', 'text' => 'Tambahkan project pertama untuk mulai mengisi Ideghonam.', 'icon' => 'folder-kanban', 'actionLabel' => 'Tambah project', 'actionHref' => url('admin/project-form')]); ?>
 <?php else: ?>
-<div class="card overflow-x-auto" data-results>
-  <table class="w-full min-w-[760px] text-left" data-toggle-url="<?= e(url('admin/api/project-toggle')) ?>">
+<div class="card overflow-x-auto max-md:overflow-visible max-md:border-0 max-md:bg-transparent max-md:shadow-none" data-results>
+  <table class="w-full min-w-[760px] text-left max-md:block max-md:min-w-0" data-toggle-url="<?= e(url('admin/api/project-toggle')) ?>">
     <caption class="sr-only">Daftar project</caption>
-    <thead class="border-b border-border bg-surface text-label-md font-label text-text-secondary">
-      <tr>
-        <th scope="col" class="w-10 px-4 py-3"><label class="check-hit"><input type="checkbox" id="select-all" class="rounded border-border text-primary focus:ring-primary" aria-label="Pilih semua di halaman ini"></label></th>
-        <th scope="col" class="px-2 py-3">Project</th>
-        <th scope="col" class="px-3 py-3">Kategori</th>
-        <th scope="col" class="px-3 py-3">Teknologi</th>
-        <th scope="col" class="px-3 py-3">Dibuat</th>
-                <th scope="col" class="px-3 py-3">Visibilitas</th>
-        <th scope="col" class="px-3 py-3 text-right">Aksi</th>
+    <thead class="border-b border-border bg-surface text-label-md font-label text-text-secondary max-md:mb-3 max-md:block max-md:rounded-md max-md:border">
+      <tr class="max-md:flex max-md:items-center">
+        <th scope="col" class="w-10 px-4 py-3 max-md:flex max-md:w-auto max-md:items-center max-md:gap-3"><label class="check-hit"><input type="checkbox" id="select-all" class="rounded border-border text-primary focus:ring-primary" aria-label="Pilih semua di halaman ini"></label><span class="hidden font-label max-md:inline">Pilih semua di halaman ini</span></th>
+        <th scope="col" class="px-2 py-3 max-md:hidden">Project</th>
+        <th scope="col" class="px-3 py-3 max-md:hidden">Kategori</th>
+        <th scope="col" class="px-3 py-3 max-md:hidden">Teknologi</th>
+        <th scope="col" class="px-3 py-3 max-md:hidden">Dibuat</th>
+                <th scope="col" class="px-3 py-3 max-md:hidden">Visibilitas</th>
+        <th scope="col" class="px-3 py-3 text-right max-md:hidden">Aksi</th>
       </tr>
     </thead>
-    <tbody class="divide-y divide-border">
+    <tbody class="divide-y divide-border max-md:flex max-md:flex-col max-md:gap-3 max-md:divide-y-0">
     <?php foreach ($res['rows'] as $r):
         $id = (int) $r['id']; $isPublic = (string) $r['status'] === '1';
         $name = stored_text($r['app']); $cats = split_list($r['jenis']); $tools = split_list($r['tools']);
         $thumb = S3Storage::presignedUrl($r['gambar']);
         $ts = $r['tanggal'] ? strtotime((string) $r['tanggal']) : false;
     ?>
-      <tr class="hover:bg-surface/60" data-row-id="<?= $id ?>">
-        <td class="px-4 py-3"><label class="check-hit"><input type="checkbox" form="form-bulk" name="ids[]" value="<?= $id ?>" class="row-check rounded border-border text-primary focus:ring-primary" aria-label="Pilih <?= e($name) ?></label>"></td>
-        <td class="px-2 py-3">
+      <tr class="hover:bg-surface/60 max-md:relative max-md:block max-md:rounded-md max-md:border max-md:border-border max-md:bg-background max-md:p-4 max-md:shadow-sm" data-row-id="<?= $id ?>">
+        <td class="px-4 py-3 max-md:absolute max-md:right-1 max-md:top-1 max-md:p-0"><label class="check-hit"><input type="checkbox" form="form-bulk" name="ids[]" value="<?= $id ?>" class="row-check rounded border-border text-primary focus:ring-primary" aria-label="Pilih <?= e($name) ?>"></label></td>
+        <td class="px-2 py-3 max-md:block max-md:p-0 max-md:pr-9">
           <div class="flex items-center gap-3">
-            <span class="relative flex h-10 w-14 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-surface text-muted">
+            <span class="relative flex h-10 w-14 shrink-0 max-md:h-14 max-md:w-20 items-center justify-center overflow-hidden rounded border border-border bg-surface text-muted">
               <?= icon('image') ?>
               <?php if ($thumb): ?><img src="<?= e($thumb) ?>" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" data-thumb><?php endif; ?>
             </span>
             <div class="min-w-0">
-              <p class="max-w-[260px] truncate font-title text-title-sm text-text-primary" title="<?= e($name) ?>"><?= e($name) ?></p>
-              <p class="max-w-[260px] truncate text-body-sm text-text-secondary"><?= e(stored_text($r['author'])) ?></p>
+              <p class="max-w-[260px] truncate max-md:max-w-none font-title text-title-sm text-text-primary" title="<?= e($name) ?>"><?= e($name) ?></p>
+              <p class="max-w-[260px] truncate max-md:max-w-none text-body-sm text-text-secondary"><?= e(stored_text($r['author'])) ?></p>
             </div>
           </div>
         </td>
-        <td class="px-3 py-3"><div class="flex flex-wrap gap-1">
+        <td class="px-3 py-3 max-md:mt-3 max-md:block max-md:p-0"><span class="field-hint mb-1 block md:hidden">Kategori</span><div class="flex flex-wrap gap-1">
           <?php foreach (array_slice($cats, 0, 2) as $c): component('badge', ['label' => $c, 'variant' => 'primary']); endforeach; ?>
           <?php if (count($cats) > 2): component('badge', ['label' => '+' . (count($cats) - 2), 'variant' => 'neutral']); endif; ?>
           <?php if (!$cats): ?><?= $none ?><?php endif; ?>
         </div></td>
-        <td class="px-3 py-3"><div class="flex flex-wrap gap-1">
+        <td class="px-3 py-3 max-md:mt-2 max-md:block max-md:p-0"><span class="field-hint mb-1 block md:hidden">Teknologi</span><div class="flex flex-wrap gap-1">
           <?php foreach (array_slice($tools, 0, 3) as $t): component('badge', ['label' => $t, 'variant' => 'neutral']); endforeach; ?>
           <?php if (count($tools) > 3): component('badge', ['label' => '+' . (count($tools) - 3), 'variant' => 'neutral']); endif; ?>
           <?php if (!$tools): ?><?= $none ?><?php endif; ?>
         </div></td>
-        <td class="whitespace-nowrap px-3 py-3 text-body-sm tabular-nums text-text-secondary"><?= $ts ? e(date('d M Y', $ts)) : $none ?></td>
-                <td class="px-3 py-3">
+        <td class="whitespace-nowrap px-3 py-3 text-body-sm tabular-nums text-text-secondary max-md:mt-3 max-md:flex max-md:items-center max-md:justify-between max-md:border-t max-md:border-border max-md:p-0 max-md:pt-3"><span class="field-hint md:hidden">Dibuat</span><span><?= $ts ? e(date('d M Y', $ts)) : $none ?></span></td>
+        <td class="px-3 py-3 max-md:mt-3 max-md:flex max-md:items-center max-md:justify-between max-md:p-0">
+          <span class="field-hint md:hidden">Visibilitas</span>
           <button type="button" role="switch" aria-checked="<?= $isPublic ? 'true' : 'false' ?>" aria-label="Publik: <?= e($name) ?>" data-toggle-visibility="<?= $id ?>"
                   class="group inline-flex items-center gap-2">
             <span class="relative h-5 w-9 rounded-full bg-border transition-colors duration-state-change group-aria-checked:bg-success">
@@ -199,15 +201,15 @@ $qs = http_build_query(array_filter(['q' => $f['q'], 'kategori' => $f['kategori'
             <span class="text-label-sm font-label text-text-secondary" data-vis-label><?= $isPublic ? 'Publik' : 'Privat' ?></span>
           </button>
         </td>
-        <td class="px-3 py-3">
-          <div class="flex items-center justify-end gap-1">
+        <td class="px-3 py-3 max-md:mt-4 max-md:block max-md:border-t max-md:border-border max-md:p-0 max-md:pt-3">
+          <div class="flex items-center justify-end gap-1 max-md:gap-2">
             <?php if ($isPublic): ?>
-              <a href="<?= e(url('?project=' . $id)) ?>" target="_blank" rel="noopener" class="btn-ghost btn-sm" title="Lihat di publik" aria-label="Lihat <?= e($name) ?> di publik"><?= icon('external-link') ?></a>
+              <a href="<?= e(url('?project=' . $id)) ?>" target="_blank" rel="noopener" class="btn-ghost btn-sm max-md:flex-1 max-md:justify-center max-md:border max-md:border-border" title="Lihat di publik" aria-label="Lihat <?= e($name) ?> di publik"><?= icon('external-link') ?><span class="md:hidden">Lihat</span></a>
             <?php endif; ?>
-            <a href="<?= e(url('admin/project-form?id=' . $id)) ?>" class="btn-ghost btn-sm" title="Edit" aria-label="Edit <?= e($name) ?>"><?= icon('pencil') ?></a>
-            <form id="del-<?= $id ?>" method="post" action="<?= e(url('admin/projects')) ?>" class="inline">
+            <a href="<?= e(url('admin/project-form?id=' . $id)) ?>" class="btn-ghost btn-sm max-md:flex-1 max-md:justify-center max-md:border max-md:border-border" title="Edit" aria-label="Edit <?= e($name) ?>"><?= icon('pencil') ?><span class="md:hidden">Edit</span></a>
+            <form id="del-<?= $id ?>" method="post" action="<?= e(url('admin/projects')) ?>" class="inline max-md:flex max-md:flex-1">
               <?= csrf_field() ?><input type="hidden" name="_qs" value="<?= e($qs) ?>"><input type="hidden" name="_action" value="delete"><input type="hidden" name="ids[]" value="<?= $id ?>">
-              <button type="button" class="btn-danger btn-sm" data-confirm-delete data-name="<?= e($name) ?>" data-form="del-<?= $id ?>" aria-label="Hapus <?= e($name) ?>"><?= icon('trash-2') ?></button>
+              <button type="button" class="btn-danger btn-sm max-md:flex-1 max-md:justify-center" data-confirm-delete data-name="<?= e($name) ?>" data-form="del-<?= $id ?>" aria-label="Hapus <?= e($name) ?>"><?= icon('trash-2') ?><span class="md:hidden">Hapus</span></button>
             </form>
           </div>
         </td>

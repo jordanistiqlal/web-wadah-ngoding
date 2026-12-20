@@ -103,6 +103,8 @@ if ($item === null) {
     $item = JourneyService::hydrate($item);
 }
 $editing = $selectedId !== null;
+// Mobile: daftar dan editor bergantian (master-detail), bukan bertumpuk
+$mobileEditor = isset($_GET['new']) || isset($_GET['id']) || ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
 
 $techs = [];
 $projects = [];
@@ -166,6 +168,7 @@ layout_begin([
     'title'    => 'Perjalanan',
     'subtitle' => 'Pengalaman kerja, pendidikan, dan lainnya yang tampil di portfolio',
     'active'   => 'journey',
+    'fab'      => $mobileEditor ? ['label' => 'Simpan', 'icon' => 'check', 'form' => 'journey-form'] : ['label' => 'Tambah', 'icon' => 'plus', 'href' => $listUrl(array_filter(['new' => 1, 'type' => $typeFilter, 'cat' => $catFilter]))],
     'actions'  => function () use ($listUrl, $typeFilter, $catFilter) {
         component('button', ['label' => 'Tambah entri', 'variant' => 'primary', 'icon' => 'plus', 'href' => $listUrl(array_filter(['new' => 1, 'type' => $typeFilter, 'cat' => $catFilter]))]);
     },
@@ -181,7 +184,7 @@ $hasReorder = $typeFilter === '' && $catFilter === '' && count($all) > 1 && $can
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
 
   <!-- DAFTAR (40%) -->
-  <section class="lg:col-span-5" aria-label="Daftar entri perjalanan">
+  <section class="<?= e(cx('lg:col-span-5', $mobileEditor ? 'max-lg:hidden' : '')) ?>" aria-label="Daftar entri perjalanan">
     <div role="group" aria-label="Filter jenis" class="mb-3 flex flex-wrap gap-2">
       <?php foreach (['' => 'Semua'] + $TYPES as $tk => $tl): $on = $typeFilter === $tk; ?>
         <a href="<?= e($listUrl(array_filter(['type' => $tk, 'cat' => $catFilter]))) ?>" class="<?= e($on ? 'badge-primary' : 'badge-neutral hover:border-muted') ?> px-3 py-1" <?= $on ? 'aria-current="true"' : '' ?>><?= e($tl) ?></a>
@@ -245,7 +248,8 @@ $hasReorder = $typeFilter === '' && $catFilter === '' && count($all) > 1 && $can
   </section>
 
   <!-- EDITOR (60%) -->
-  <section class="lg:col-span-7" aria-label="Editor entri perjalanan">
+  <section class="<?= e(cx('lg:col-span-7', $mobileEditor ? '' : 'max-lg:hidden')) ?>" aria-label="Editor entri perjalanan">
+    <a href="<?= e($listUrl(array_filter(['type' => $typeFilter, 'cat' => $catFilter]))) ?>" class="btn-ghost btn-sm -ml-2 mb-3 lg:hidden"><?= icon('chevron-left') ?><span>Kembali ke daftar</span></a>
     <?php $isEdu = ($item['type'] ?? '') === 'education'; ?>
     <form method="post" action="<?= e($listUrl(array_filter(($editing ? ['id' => $selectedId] : ['new' => 1]) + ['type' => $typeFilter, 'cat' => $catFilter]))) ?>" id="journey-form" class="card flex flex-col gap-6 p-5" novalidate>
       <?= csrf_field() ?>

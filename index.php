@@ -66,7 +66,7 @@ $stats = [
     ['n' => $summary['technologies'], 'label' => 'Teknologi', 'icon' => 'cpu', 'tone' => 'bg-success-soft text-on-success-soft'],
     ['n' => $summary['collaborators'], 'label' => 'Kolaborator', 'icon' => 'users', 'tone' => 'bg-amber-soft text-on-amber-soft'],
 ];
-$chip = 'rounded-full px-3.5 py-1.5 text-label-md font-label transition-colors duration-state-change';
+$chip = 'shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-label-md font-label transition-colors duration-state-change';
 $ctl  = 'rounded border border-border bg-background px-3 py-1.5 text-label-md font-label text-text-primary focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 ?>
 <!DOCTYPE html>
@@ -123,10 +123,10 @@ $ctl  = 'rounded border border-border bg-background px-3 py-1.5 text-label-md fo
     </div>
   </section>
 
-  <section aria-label="Filter katalog project" class="sticky top-16 z-40 border-b border-border bg-background py-4">
+  <section aria-label="Filter katalog project" class="z-40 border-b border-border bg-background py-3 md:sticky md:top-16 md:py-4">
     <div class="mx-auto flex max-w-[1280px] flex-col gap-3 px-container-x">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Kategori project" class="flex flex-wrap items-center gap-1.5">
+        <nav aria-label="Kategori project" class="-mx-container-x flex flex-nowrap items-center gap-1.5 overflow-x-auto px-container-x pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
           <a href="<?= e(gl_url(['kategori' => ''])) ?>" class="<?= e($chip) ?> <?= $kategori === '' ? 'bg-accent text-on-accent' : 'border border-border bg-surface text-text-secondary hover:border-accent hover:text-text-primary' ?>"<?= $kategori === '' ? ' aria-current="true"' : '' ?>>Semua</a>
           <?php foreach ($cats as $c): $on = $kategori === $c; ?>
             <a href="<?= e(gl_url(['kategori' => $c])) ?>" class="<?= e($chip) ?> <?= $on ? 'bg-accent text-on-accent' : 'border border-border bg-surface text-text-secondary hover:border-accent hover:text-text-primary' ?>"<?= $on ? ' aria-current="true"' : '' ?>><?= e($c) ?></a>
@@ -170,7 +170,7 @@ $ctl  = 'rounded border border-border bg-background px-3 py-1.5 text-label-md fo
       </div>
 
       <?php if ($filtered): ?>
-        <div class="flex flex-wrap items-center gap-2" aria-label="Filter aktif">
+        <div class="-mx-container-x flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap px-container-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:whitespace-normal md:px-0" aria-label="Filter aktif">
           <?php if ($q !== ''): ?><a class="badge-neutral" href="<?= e(gl_url(['q' => ''])) ?>">“<?= e($q) ?>” <?= icon('x', 'h-3 w-3') ?><span class="sr-only">hapus filter</span></a><?php endif; ?>
           <?php if ($kategori !== ''): ?><a class="badge-neutral" href="<?= e(gl_url(['kategori' => ''])) ?>"><?= e($kategori) ?> <?= icon('x', 'h-3 w-3') ?><span class="sr-only">hapus filter</span></a><?php endif; ?>
           <?php foreach ($techSel as $t): ?><a class="badge-neutral" href="<?= e(gl_url(['tech' => array_values(array_diff($techSel, [$t]))])) ?>"><?= e($t) ?> <?= icon('x', 'h-3 w-3') ?><span class="sr-only">hapus filter</span></a><?php endforeach; ?>
